@@ -11,3 +11,6 @@ Note: Red sequence is technically the wrong term to use here, since ch1 and ch2 
 * using the code (todo)
 * science behing the code (todo)
 * meaning of outputs (todo)
+
+## People
+This code was written by Gillen Brown, with advice and ideas from Dr. Mark Brodwin, both of the University of Missouri - Kansas City. 
