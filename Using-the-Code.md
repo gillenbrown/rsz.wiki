@@ -1,4 +1,14 @@
+This page tells you (hopefully) everything you need to know to get rsz_irac up and running. 
+
+# Directories
+
+Where to put the code, catalogs, etc.
+
 # Parameter File
+
+The parameter file
+
+###
 
 ### Catalogs
 
