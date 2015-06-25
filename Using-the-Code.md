@@ -1,18 +1,30 @@
 This page tells you (hopefully) everything you need to know to get rsz_irac up and running. 
 
-# Directories
-
-Where to put the code, catalogs, etc.
+To run the code, you will need to have some catalogs. The code, the catalogs, the parameter file, and the outputs can be wherever you want them to be, since it is all specified in the parameter file. I like to make a subdirectory in the `rsz_irac/` directory for the outputs of the code, but that isn't necessary.
 
 # Parameter File
 
-The parameter file
+The parameter file specifies how the code works. There are 3 main sections of the parameter file: Directories, Catalogs, and Plots. Directories tells the code where to look for stuff and where to save stuff. Catalogs tells the code how to read the catalogs, and Plots tells the code which plots to produce.
 
-###
+The parameter file can be located wherever you want in your file structure. 
+
+### Directories
+
+There are 3 possible ways of specifying paths that my code knows how to parse. Use any of these 3 for the directories described in this section. Remember to include the end slash for things that are supposed to be directories!
+* absolute: Something like `/Users/you/data/catalogs/`.
+* home: Starts with the user's home directory, like `~/data/catalogs/`. 
+* relative: Paths specified like `data/catalogs` will be relative to the place the program is called from in the terminal. If the user called the command above from their home directory, it would look in the same directory as the 2 previous. If the user calls rsz_irac from the `data/` directory, then `catalogs/` should be specified.
+
+That said, here are the parameters in the Directories section of the parameter file. 
+* `catalog_directory`: This is the folder in which the code will look for catalogs. It will do so recursively, so all subdirectories will be included. 
+* `extension`: The extension of the catalogs. All files ending with this will be read in, and those that don't will be ignored. For example, if all your catalogs are of the format `cluster.cat`, specify `.cat` here.
+* `plot_directory`: When the code runs, plots will be saved to this directory. There will be one file for each catalog. Each file will have multiple PDFs, one for each plot as specified in the Plots section. The plots will be have the same names as the catalogs, but with `.pdf` instead of `extension`. 
+* `results_file`: Location and name of the text file where the results will be saved. See the Outputs page for more info about what this file holds.
+* `rs_catalog_dir`: The directory where catalogs indicating red sequence membership will be saved. See the Outputs page for more info about what these catalogs will hold. If you don't want to output RS catalogs, enter -99.
 
 ### Catalogs
 
-This section tells the code how to parse your catalogs.
+This section tells the code how to parse your catalogs. In your catalogs, all lines that aren't data need to be commented out (with `#`), including the column headers.
 
 * `type`: Specify either `flux` or `mag`, depending on whether your catalogs contain fluxes or magnitudes. If you use fluxes, the code will assume they are in µJ. 
 * `mags`: Specify either `vega` or `ab`, depending on whether your catalogs use Vega or AB mags. If you are using fluxes, it doesn't matter what you put here.
@@ -35,6 +47,29 @@ Here are the guidelines on what the code needs.
 * Either `ch1` or `ch1-ch2` is required, since we need to calculate the ch1-ch2 color somehow. If you specify both, the code will use the color in the `ch1-ch2` column.
 * Errors aren't technically required, but are definitely recommended. If they are not specified, all the objects will be supplied with the same error (so it doesn't break the chi-squared fitting, which needs error). This is obviously inferior. It can also mess with the errors on the redshift, which are sensitive to the errors on the photometry.
 
-# Catalog Format
+### Plots
 
-Comment out (with `#`) all lines that aren't the data, including the header. Specify the columns in the parameter file.
+For each of these options, specify `1` if you want the plot, `0` if you don't. The Outputs page has examples of each of these plots, too.
+
+* `CMD`: Color magnitude diagram of the cluster, overlaid with red sequence models of various redshift.
+* `fitting_prodecure`: Plots 3 different iterations of the fitting procedure, showing where the current best fit red sequence is. In each plot, the red colored galaxies are the ones used to make the fit shown.
+* `final_CMD`: Shows the final best fit red sequence, as well as the red sequences corresponding to the upper and lower error. The red galaxies here are ones identified as red sequence members. If there is one plot to output, it's this one. 
+* `location`: plots the ra and dec of each source. This plot shows the cut used to select galaxies near the center. It also highlights galaxies selected as red sequence members. 
+
+# Running the code
+
+In the `rsz_irac/` directory, there is a file called `rsz_irac` that is an executable file (it's actually a Python file with the extension removed and made executable). To run the code, simply call the name of the executable file. An optional first argument is the name of the parameter file that you want to use. If you don't specify the name of the parameter file, the code will search the current directory for a file with the name `rsz_irac.param`. If the file doesn't exist, the code will crash.
+
+As an example, if you made a subdirectory of the `rsz_irac` directory called `test` and put a parameter file called `test.param` in there, you could call rsz_irac from `test` by calling
+
+```
+../rsz_irac test.param
+```
+
+You could also stay in the `rsz_irac` directory and call 
+
+```
+rsz_irac test/test.param
+```
+
+The code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
