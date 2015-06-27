@@ -12,7 +12,7 @@ The sidebar has a list of other pages. They are:
 * [[Installation]]
 * [[Using the Code]]
 * [[Outputs]]
-* [[How it works]] (in construction)
+* [[How it Works]] (in construction)
 
 ## People
 This code was written by Gillen Brown, with advice and ideas from Dr. Mark Brodwin, both of the University of Missouri - Kansas City. 
