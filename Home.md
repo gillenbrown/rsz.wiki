@@ -7,7 +7,12 @@ This code can estimate the redshift of galaxy clusters using ch1 and ch2 data fr
 Note: Red sequence is technically the wrong term to use here, since ch1 and ch2 don't span the 4000 A break at the redshifts used here. It should be called the color sequence.
 
 ## Other Pages
-Check the sidebar for pages about installation, usage, outputs, and how the code works.
+The sidebar has a list of other pages. They are:
+
+* [[Installation]]
+* [[Using the Code]]
+* [[Outputs]]
+* [[How it works]] (in construction)
 
 ## People
 This code was written by Gillen Brown, with advice and ideas from Dr. Mark Brodwin, both of the University of Missouri - Kansas City. 
