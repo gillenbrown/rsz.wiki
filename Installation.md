@@ -32,6 +32,6 @@ git clone https://github.com/gillenbrown/rsz_irac.git
 
 This will download the code into that folder. 
 
-If that doesn't work for some reason (you may not have git installed), you can download a .zip from the code's main GitHub page. The button for that is in the bottom of the right sidebar. 
+If that doesn't work for some reason (you may not have git installed), you can download a .zip from the [code's main GitHub page](https://github.com/gillenbrown/rsz_irac/). The button for that is in the bottom of the right sidebar. 
 
 From here, the code should be ready to use. Visit [Using the Code](https://github.com/gillenbrown/rsz_irac/wiki/Using-the-Code) to learn how to get it up and running.
