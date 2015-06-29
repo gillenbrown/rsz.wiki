@@ -10,7 +10,9 @@ This is the main output of the code. It contains the redshifts, errors, and flag
 * `name`: Name of the cluster. This is determined by the filename of the catalog, stripped of its extension.
 * `z`: redshift the code assigns to the cluster.
 * `ez+`: 1 sigma error on the redshift above the best fit. Note that this error is based on the assumption that there is actually a cluster with a red sequence there. Sometimes when the red sequence is indistinct this error is smaller than we would like. It also depends on the photometry. Very good photometry will result in errors that are probably too small. 
-* `ez-`: 1 sigma error in the redshift below the best fit. The redshift of the cluster could be quoted as [[images/z_math.png]]
+* `ez-`: 1 sigma error in the redshift below the best fit. 
+
+    For example, if z=1.05, ez+ = 0.03, and ez- = 0.04, the redshift of the cluster could be quoted as [[images/z_math.png]]
 * `flags`: The number in this columns is the sum of the following flags, that indicate times when there could be something wrong with the redshift quoted. 
     * `1`: Not much clustering. The objects marked as red sequence members weren't centrally concentrated. This indicates that the galaxies the code thought were red sequence members may not be the actual red sequence, so the redshift may be suspect.
     * `2`: Possible double red sequence. There are two maximums in the likelihood for redshift, so look at the plots to make sure the code picked the right one.
