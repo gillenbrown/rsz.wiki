@@ -19,8 +19,8 @@ That said, here are the parameters in the Directories section of the parameter f
 * `catalog_directory`: This is the folder in which the code will look for catalogs. It will do so recursively, so all subdirectories will be included. 
 * `extension`: The extension of the catalogs. All files ending with this will be read in, and those that don't will be ignored. For example, if all your catalogs are of the format `cluster.cat`, specify `.cat` here.
 * `plot_directory`: When the code runs, plots will be saved to this directory. There will be one file for each catalog. Each file will have multiple PDFs, one for each plot as specified in the Plots section. The plots will be have the same names as the catalogs, but with `.pdf` instead of `extension`. 
-* `results_file`: Location and name of the text file where the results will be saved. See the Outputs page for more info about what this file holds.
-* `rs_catalog_dir`: The directory where catalogs indicating red sequence membership will be saved. See the Outputs page for more info about what these catalogs will hold. If you don't want to output RS catalogs, enter -99.
+* `results_file`: Location and name of the text file where the results will be saved. See the [[Outputs]] page for more info about what this file holds.
+* `rs_catalog_dir`: The directory where catalogs indicating red sequence membership will be saved. See the [[Outputs]] page for more info about what these catalogs will hold. If you don't want to output RS catalogs, enter -99.
 
 ### Catalogs
 
@@ -49,7 +49,7 @@ Here are the guidelines on what the code needs.
 
 ### Plots
 
-For each of these options, specify `1` if you want the plot, `0` if you don't. The Outputs page has examples of each of these plots, too.
+For each of these options, specify `1` if you want the plot, `0` if you don't. The [[Outputs]] page has examples of each of these plots, too.
 
 * `CMD`: Color magnitude diagram of the cluster, overlaid with red sequence models of various redshift.
 * `fitting_prodecure`: Plots 3 different iterations of the fitting procedure, showing where the current best fit red sequence is. In each plot, the red colored galaxies are the ones used to make the fit shown.
