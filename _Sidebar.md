@@ -1,4 +1,4 @@
-###Welcome to the (rsz_irac wiki!)
+###Welcome to the rsz_irac wiki!
 
 [[Home]]
 
