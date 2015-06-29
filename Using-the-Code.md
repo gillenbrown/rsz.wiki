@@ -56,20 +56,34 @@ For each of these options, specify `1` if you want the plot, `0` if you don't. T
 * `final_CMD`: Shows the final best fit red sequence, as well as the red sequences corresponding to the upper and lower error. The red galaxies here are ones identified as red sequence members. If there is one plot to output, it's this one. 
 * `location`: plots the ra and dec of each source. This plot shows the cut used to select galaxies near the center. It also highlights galaxies selected as red sequence members. 
 
-# Running the code
+# Running the Code
 
 In the `rsz_irac/` directory, there is a file called `rsz_irac` that is an executable file (it's actually a Python file with the extension removed and made executable). To run the code, simply call the name of the executable file. An optional first argument is the name of the parameter file that you want to use. If you don't specify the name of the parameter file, the code will search the current directory for a file with the name `rsz_irac.param`. If the file doesn't exist, the code will crash.
 
-As an example, if you made a subdirectory of the `rsz_irac` directory called `test` and put a parameter file called `test.param` in there, you could call rsz_irac from `test` by calling
+There is an `example` directory included that has some catalogs and a parameter file all set up which is named `rsz_irac.param`. To call the code from within the example directory, simply call
 
 ```
-../rsz_irac test.param
+../rsz_irac
+```
+
+since the executable is in the parent directory and the param file is the default name. If you made a new param file (call it `new.param`),  you would call
+
+``` 
+../rsz_irac new.param
 ```
 
 You could also stay in the `rsz_irac` directory and call 
 
 ```
-rsz_irac test/test.param
+rsz_irac example/rsz_irac.param
 ```
 
-The code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
+or
+
+```
+rsz_irac example/new.param
+```
+
+depending on which param file you wanted. Remember that any relative paths in the param file are relative to the place the code was called, so modify your paths accordingly if you want to call the code from a different directory for whatever reason. Absolute paths aren't affected by this.
+
+Once you properly call the executable, the code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
