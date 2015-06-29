@@ -45,7 +45,7 @@ Here are the guidelines on what the code needs.
 * Either specify `dist` or both `ra` and `dec`. These are used to determine which objects are near the center of the cluster, and therefore should be used in the fitting. The code only considers objects that are within 1.5 arcmin of the center. `dist` is better to specify, since it is based on the cluster center. If you don't specify `dist`, objects are selected from within 1.5 arcmin from the center of the image, which is obviously not ideal. Currently there is no way to specify where the cluster center is, but this might be added. Note: if you don't specify `ra` and `dec`, the plot that shows location of the objects obviously won't work.
 * `ch2` is required.
 * Either `ch1` or `ch1-ch2` is required, since we need to calculate the ch1-ch2 color somehow. If you specify both, the code will use the color in the `ch1-ch2` column.
-* Errors aren't technically required, but are definitely recommended. If they are not specified, all the objects will be supplied with the same error (so it doesn't break the chi-squared fitting, which needs error). This is obviously inferior. It can also mess with the errors on the redshift, which are sensitive to the errors on the photometry.
+* Errors for the photometry are required.
 
 ### Plots
 
