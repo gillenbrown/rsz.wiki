@@ -38,7 +38,7 @@ The rest of the parameters specify the columns where each of the following thing
 * `ech2`: error in the flux or magnitude in channel 2
 * `ch1-ch2`: channel 1 - channel 2 color. NOTE: This must be a magnitude!
 * `e_ch1-ch2`: error in the ch1 - ch2 color.
-* `dist`: distance of the object from the cluster center.
+* `dist`: distance of the object from the cluster center in arcseconds.
 
 
 Here are the guidelines on what the code needs.
