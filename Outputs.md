@@ -15,6 +15,7 @@ This is the main output of the code. It contains the redshifts, errors, and flag
     * `1`: Not much clustering. The objects marked as red sequence members weren't centrally concentrated. This indicates that the galaxies the code thought were red sequence members may not be the actual red sequence, so the redshift may be suspect.
     * `2`: Possible double red sequence. There are two maximums in the likelihood for redshift, so look at the plots to make sure the code picked the right one.
     * `4`: Indistinct red sequence. The red sequence isn't clean. There are a lot of galaxies both above and below the red sequence, making it possible that there isn't really a good red sequence. This can sometimes be triggered by big clusters that have a very large red sequence. 
+
     Note that these flags are generally pretty aggressive. If something has `0` for flag, you can be confident in the redshift. Even when there are high flags, the redshift may be okay. Look at the plots to see how much you trust it. Sometimes clusters with flag `6` have been good enough to trust. 
 
 ### Red Sequence Catalogs
@@ -29,24 +30,24 @@ There are 4 possible plots types to produce. They will all be saved to the same 
 
     For the red sequence lines on this and other plots, the point shows the characteristic magnitude and color, and the line shows where the rest of the red sequence would lie around. 
 
-    [[images/cmd.pdf]]
+    [[images/cmd.png]]
 
 * `fitting_procedure`: This shows the process the code uses to hone in on the correct redshift. It's not very enlightening, to be honest, I made it mainly to debug. There will be 3 plots here. The first shows the initial redshift estimate, which came from simply counting the number of galaxies around each red sequence.
 
-   [[images/fitting1.pdf]]
+   [[images/fitting1.png]]
   
    The next plot colors some galaxies red, indicating they are identified as red sequence members. These galaxies are the ones included in chi-square fitting. The result of fitting to these galaxies is the model red sequence shown. The redshift of this red sequence is shown in the top right.
 
-    [[images/fitting2.pdf]]
+    [[images/fitting2.png]]
     
     The next plot is the same as the last one, but with a narrower color cut. This is used to hopefully hone in on the real red sequence. The red sequence shown here is the red sequence and redshift that will be adopted as the redshift of the cluster.
     
-    [[images/fitting3.pdf]]
+    [[images/fitting3.png]]
 
 * `final_CMD`: This is the most useful of the plots. If you only want one plot, this is the one to choose. This shows the best fit red sequence for the cluster. It also shows the red sequences that correspond to the error on the redshift. The redshift is shown in the top right corner with the redshift and its error. The galaxies in red are the ones selected as red sequence galaxies. A wider color cut is used that should select roughly the whole red sequence. These red galaxies are the ones with `RS` = `1` in the red sequence catalogs (in addition to galaxies that meet the cuts outside of the center. Remember the fitting only uses galaxies near the cluster center). 
 
-    [[images/final_cmd.pdf]]
+    [[images/final_cmd.png]]
 
 * `location`: This is a simple plot showing the location of all the objects in the catalog. The galaxies selected as red sequence members are in red. The galaxies that weren't included in the fitting (due to being far from the center) are fainter than those that were included. This plot is useful to check whether the location of the red sequence members make sense. If they aren't clustered and are spread evenly throughout the image, then the code probably didn't pick the correct red sequence.
 
-    [[images/location.pdf]]
+    [[images/location.png]]
