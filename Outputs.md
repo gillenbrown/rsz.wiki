@@ -29,24 +29,24 @@ There are 4 possible plots types to produce. They will all be saved to the same 
 
     For the red sequence lines on this and other plots, the point shows the characteristic magnitude and color, and the line shows where the rest of the red sequence would lie around. 
 
-    EXAMPLE!!!
+    [[images/cmd.pdf]]
 
 * `fitting_procedure`: This shows the process the code uses to hone in on the correct redshift. It's not very enlightening, to be honest, I made it mainly to debug. There will be 3 plots here. The first shows the initial redshift estimate, which came from simply counting the number of galaxies around each red sequence.
 
-   EXAMPLE
+   [[images/fitting1.pdf]]
   
    The next plot colors some galaxies red, indicating they are identified as red sequence members. These galaxies are the ones included in chi-square fitting. The result of fitting to these galaxies is the model red sequence shown. The redshift of this red sequence is shown in the top right.
 
-    EXAMPLE
+    [[images/fitting2.pdf]]
     
     The next plot is the same as the last one, but with a narrower color cut. This is used to hopefully hone in on the real red sequence. The red sequence shown here is the red sequence and redshift that will be adopted as the redshift of the cluster.
     
-    EXAMPLE
+    [[images/fitting3.pdf]]
 
 * `final_CMD`: This is the most useful of the plots. If you only want one plot, this is the one to choose. This shows the best fit red sequence for the cluster. It also shows the red sequences that correspond to the error on the redshift. The redshift is shown in the top right corner with the redshift and its error. The galaxies in red are the ones selected as red sequence galaxies. A wider color cut is used that should select roughly the whole red sequence. These red galaxies are the ones with `RS` = `1` in the red sequence catalogs (in addition to galaxies that meet the cuts outside of the center. Remember the fitting only uses galaxies near the cluster center). 
 
-    EXAMPLE
+    [[images/final_cmd.pdf]]
 
 * `location`: This is a simple plot showing the location of all the objects in the catalog. The galaxies selected as red sequence members are in red. The galaxies that weren't included in the fitting (due to being far from the center) are fainter than those that were included. This plot is useful to check whether the location of the red sequence members make sense. If they aren't clustered and are spread evenly throughout the image, then the code probably didn't pick the correct red sequence.
 
-    EXAMPLE
+    [[images/location.pdf]]
