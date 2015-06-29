@@ -50,6 +50,8 @@ There are 4 possible plots types to produce. They will all be saved to the same 
 
     [[images/final_cmd.png]]
 
-* `location`: This is a simple plot showing the location of all the objects in the catalog. The galaxies selected as red sequence members are in red. The galaxies that weren't included in the fitting (due to being far from the center) are fainter than those that were included. This plot is useful to check whether the location of the red sequence members make sense. If they aren't clustered and are spread evenly throughout the image, then the code probably didn't pick the correct red sequence.
+* `location`: This is a simple plot showing the location of all the objects in the catalog. The galaxies selected as red sequence members are in red. The galaxies that weren't included in the fitting (due to being far from the center) are fainter than those that were included. Note that galaxies may be marked as RS members without being part of the fitting. The fit is only to the galaxies near the center.
+
+    This plot is useful to check whether the location of the red sequence members make sense. If they aren't clustered and are spread evenly throughout the image, then the code probably didn't pick the correct red sequence.
 
     [[images/location.png]]
