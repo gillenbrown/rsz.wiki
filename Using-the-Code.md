@@ -1,6 +1,6 @@
-This page tells you (hopefully) everything you need to know to get rsz_irac up and running. 
+This page tells you (hopefully) everything you need to know to get rsz up and running. 
 
-To run the code, you will need to have some catalogs. The code, the catalogs, the parameter file, and the outputs can be wherever you want them to be, since it is all specified in the parameter file. I like to make a subdirectory in the `rsz_irac/` directory for the outputs of the code, but that isn't necessary.
+To run the code, you will need to have some catalogs. The code, the catalogs, the parameter file, and the outputs can be wherever you want them to be, since it is all specified in the parameter file. I like to make a subdirectory in the `rsz_irac/` or `rsz_rz` directory for the outputs of the code, but that isn't necessary.
 
 # Parameter File
 
@@ -58,9 +58,9 @@ For each of these options, specify `1` if you want the plot, `0` if you don't. T
 
 # Running the Code
 
-In the `rsz_irac/` directory, there is a file called `rsz_irac` that is an executable file (it's actually a Python file with the extension removed and made executable). To run the code, simply call the name of the executable file. An optional first argument is the name of the parameter file that you want to use. If you don't specify the name of the parameter file, the code will search the current directory for a file with the name `rsz_irac.param`. If the file doesn't exist, the code will crash.
+In the `rsz_irac/` and `rsz_rz/` directory, there is a file called `rsz_irac` or `rsz_rz` that is an executable file (it's actually a Python file with the extension removed and made executable). To run the code, simply call the name of the executable file. An optional first argument is the name of the parameter file that you want to use. If you don't specify the name of the parameter file, the code will search the current directory for a file with the name `rsz_irac.param` or `rsz_rz.param`. If the file doesn't exist, the code will crash.
 
-There is an `example` directory included that has some catalogs and a parameter file all set up which is named `rsz_irac.param`. To call the code from within the example directory, simply call
+There is an `example` directory included in the `rsz_irac` directory that has some catalogs and a parameter file all set up which is named `rsz_irac.param`. To call the code from within the example directory, simply call
 
 ```
 ../rsz_irac
