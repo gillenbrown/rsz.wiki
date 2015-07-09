@@ -26,7 +26,7 @@ These are catalogs that show which objects were selected as red sequence galaxie
 
 # Plots
 
-There are 4 possible plots types to produce. They will all be saved to the same pdf file, though, so you don't end up with too many plots clogging up your directories. They will be saved in a file called `clustername.pdf`, where clustername is the name of the catalog file with the extension stripped. Specify which plots you want in the plots section of the parameter file.
+There are 4 possible plots types to produce. They will all be saved to the same pdf file, though, so you don't end up with too many plots clogging up your directories. They will be saved in a file called `clustername.pdf`, where clustername is the name of the catalog file with the extension stripped. Specify which plots you want in the plots section of the parameter file. Note: The rest of this shows plots from `rsz_irac`, but plots from `rsz_rz` will be nearly identical.
 
 * `CMD`: This plots ch1-ch2 color against ch2 magnitude (with labels in both Vega and AB mags) for the galaxies near the center of the cluster that will be used in the fitting procedure. The models for the red sequences at the full range of redshifts are overplotted, and color coded by redshift. This is the prettiest plot to produce, and can be useful to estimate the redshift of the cluster by eye if you don't believe the results the code produces. 
 
