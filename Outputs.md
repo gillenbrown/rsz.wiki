@@ -17,6 +17,7 @@ This is the main output of the code. It contains the redshifts, errors, and flag
     * `1`: Not much clustering. The objects marked as red sequence members weren't centrally concentrated. This indicates that the galaxies the code thought were red sequence members may not be the actual red sequence, so the redshift may be suspect.
     * `2`: Possible double red sequence. There are two maximums in the likelihood for redshift, so look at the plots to make sure the code picked the right one.
     * `4`: Indistinct red sequence. The red sequence isn't clean. There are a lot of galaxies both above and below the red sequence, making it possible that there isn't really a good red sequence. This can sometimes be triggered by big clusters that have a very large red sequence. 
+    * `8`: User flag. If the code is run in interactive mode, the user can flag clusters. This is where that flag is applied.
 
     Note that these flags are generally pretty aggressive. If something has `0` for flag, you can be confident in the redshift. Even when there are high flags, the redshift may be okay. Look at the plots to see how much you trust it. Sometimes clusters with flag `6` have been good enough to trust. 
 
