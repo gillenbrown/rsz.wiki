@@ -89,4 +89,4 @@ depending on which param file you wanted. Remember that any relative paths in th
 
 Once you properly call the executable, the code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
 
-If you plan to keep your catalogs in a location far from the directory where the executable resides, it may be helpful to set up aliases for the executables.
+If you plan to call the executable from a location far from the directory where the executable resides, it may be helpful to set up an alias.
