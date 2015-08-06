@@ -88,4 +88,5 @@ rsz_irac example/new.param
 depending on which param file you wanted. Remember that any relative paths in the param file are relative to the place the code was called, so modify your paths accordingly if you want to call the code from a different directory for whatever reason. Absolute paths aren't affected by this.
 
 Once you properly call the executable, the code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
-***
+
+If you plan to keep your catalogs in a location far from the directory where the executable resides, it may be helpful to set up aliases for the executables.
