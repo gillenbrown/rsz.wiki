@@ -1,10 +1,11 @@
 ## Dependencies
 
-This is a Python code, so you will need to have Python installed. I developed this code on Python 2.7.6, and there are no guarantees it will run on anything else. 2.7.x is probably safe, 3.x probably isn't. If you don't know which you have, type `python -V` (capital V, not lowercase!) into the command line.
+This is a Python code, so you will need to have Python installed. It will work with Python 2.7. 
 
 Before the code can run, you will need to install the dependencies for this code. They are:
 
 * numpy 
+* astropy
 * matplotlib
 * [EzGal](https://github.com/dpgettings/ezgal): In a terminal, navigate to the folder where you want to put ezgal (it should be somewhere in your python path, where python can find it. Possibly with your other python packages), then type:
 
@@ -18,7 +19,9 @@ Before the code can run, you will need to install the dependencies for this code
         * scipy
         * [pyfits](http://www.stsci.edu/institute/software_hardware/pyfits/Download): This is an outdated library, and hopefully EzGal will update and no longer need this. 
         * There might be more, I'm not sure. If something breaks due to an import, let me know and I'll add it here.
-    * Note: when you run the code, you may get an error due to ezgal. EXPLAIN WHAT THIS ERROR IS. This is due to ezgal using an outdated version of pyfits (which is now incorporated into astropy). Until that truly gets fixed, there is a quick sloppy fix that is good enough for this code. DOCUMENT WHAT THAT IS (ie commenting out those lines). You can also move to an older version of pyfits (although I don't know which one that would be). 
+    * Note: when you run the code, you may get an error due to ezgal involved with the headers. I can't reproduce the error at the moment, but I and others have gotten it before. If you encounter an error with EzGal, please let me know and I will document how to fix it.
+
+* If you want, I have another library called [betterplotlib](betterplotlib.readthedocs.io) that can be used to make nice plots. This code will use betterplotlib if it is installed. This is optional, though.
 
 
 ## Downloading the code
