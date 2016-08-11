@@ -6,24 +6,31 @@ There are two possible outputs that are text based.
 
 ### Results file
 
-This is the main output of the code. It contains the redshifts, errors, and flags for each of the clusters. Here are what the columns contain:
+This is the main output of the code. It contains the redshifts, errors, and flags for each of the clusters, given for each color combination used in the fitting.. Here are what the columns contain:
 * `name`: Name of the cluster. This is determined by the filename of the catalog, stripped of its extension.
-* `z`: redshift the code assigns to the cluster.
-* `ez+`: 1 sigma error on the redshift above the best fit. Note that this error is based on the assumption that there is actually a cluster with a red sequence there. Sometimes when the red sequence is indistinct this error is smaller than we would like. It also depends on the photometry. Very good photometry will result in errors that are probably too small. 
-* `ez-`: 1 sigma error in the redshift below the best fit. 
+* `z_[color]`: redshift the code assigns to the cluster by using the `color` red sequence.
+* `ez+_[color]`: 1 sigma error on the redshift above the best fit. Note that this error is based on the assumption that there is actually a cluster with a red sequence there. Sometimes when the red sequence is indistinct this error is smaller than we would like. It also depends on the photometry. Very good photometry will result in errors that are probably too small. 
+* `ez-_[color]`: 1 sigma error in the redshift below the best fit. 
 
-    For example, if z=1.05, ez+ = 0.03, and ez- = 0.04, the redshift of the cluster could be quoted as [[images/z_math.png]]
-* `flags`: The number in this columns is the sum of the following flags, that indicate times when there could be something wrong with the redshift quoted. 
+    For example, if `z_ch1-ch2` = 1.05, `ez+_ch1-ch2` = 0.03, and `ez-_ch1-ch2` = 0.04, the redshift of the cluster (based in fitting with ch1-ch2) could be quoted as [[images/z_math.png]]
+* `flags_[color]`: The number in this columns is the sum of the following flags, that indicate times when there could be something wrong with the redshift quoted. 
     * `1`: Not much clustering. The objects marked as red sequence members weren't centrally concentrated. This indicates that the galaxies the code thought were red sequence members may not be the actual red sequence, so the redshift may be suspect.
     * `2`: Possible double red sequence. There are two maximums in the likelihood for redshift, so look at the plots to make sure the code picked the right one.
     * `4`: Indistinct red sequence. The red sequence isn't clean. There are a lot of galaxies both above and below the red sequence, making it possible that there isn't really a good red sequence. This can sometimes be triggered by big clusters that have a very large red sequence. 
     * `8`: User flag. If the code is run in interactive mode, the user can flag clusters. This is where that flag is applied.
 
-    Note that these flags are generally pretty aggressive. If something has `0` for flag, you can be confident in the redshift. Even when there are high flags, the redshift may be okay. Look at the plots to see how much you trust it. Sometimes clusters with flag `6` have been good enough to trust. 
+    Note that these flags aren't totally reliable. Flag `4` is probably the most reliable when determining which have a good fit. Even when there are high flags, the redshift may be okay. Look at the plots to see how much you trust it. Sometimes clusters with flag `6` have been good enough to trust. 
+
+If you ran the code in interactive mode, there will be an additional column:
+* `interesting`: this marks the clusters flagged as interesting by the user in interactive mode.
+
+If you did not pass in the `dist` column in your input catalogs, the code will find a center for the cluster, and report it in this output catalog.
+* `center_ra`: Right ascension of the center of the cluster, as determined by the code.
+* `center_dec`: Declination of the center of the cluster, as determined by the code.
 
 ### Red Sequence Catalogs
 
-These are catalogs that show which objects were selected as red sequence galaxies by the code. The catalogs include ra, dec, photometry, and then the `RS` column, which will be `0` if the object is not a red sequence member, and `1` if the object is. Note that there is no location cut done on the RS galaxies. It picks all galaxies in the catalog that meet the color and magnitude cuts, no matter where they are. The real RS galaxies are likely to be near the cluster center, obviously.
+These are catalogs that show which objects were selected as red sequence galaxies by the code. The catalogs include ra, dec, photometry (in the same format as you passed in). There are also columns that show the results of the fitting. `center` notates whether or not the object was near the center of the cluster (and therefore used in the fitting). Then the `RS_[color]` columns show whether or not that object was selected as a RS member in that color combination. Note that while the fitting was only done on objects near the center of the cluster, the color and magnitude cuts used to select RS members were applied to the whole image. Objects that are notated as RS members in multiple colors are obviously more likely to be real RS members.
 
 # Plots
 
