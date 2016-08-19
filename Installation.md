@@ -7,14 +7,17 @@ Before the code can run, you will need to install the dependencies for this code
 * numpy 
 * astropy
 * matplotlib
-* [EzGal](https://github.com/dpgettings/ezgal): In a terminal, navigate to the folder where you want to put ezgal (it should be somewhere in your python path, where python can find it. Possibly with your other python packages), then type:
+* [EzGal](https://github.com/dpgettings/ezgal): The easiest way to install is with pip via:
+    ```
+    pip install git+git://github.com/dpgettings/ezgal.git@master
+    ```
+
+    If you don't want to use pip, you can just clone the repository manually. In a terminal, navigate to the folder where you want to put ezgal (it should be somewhere in your python path, where python can find it. Possibly with your other python packages), then type:
 
     ```
     git clone https://github.com/dpgettings/ezgal.git
     ```
-
-    This will download the code. In addition to installing the package itself, install the model my code uses. Download `bc03_exp_0.1_z_0.02_chab.model` from [here](http://www.baryons.org/ezgal/download.php), and move it to the `ezgal/data/models` directory. 
-
+   
     * EzGal also has some dependencies. 
         * scipy
         * [pyfits](http://www.stsci.edu/institute/software_hardware/pyfits/Download): This is an outdated library, and hopefully EzGal will update and no longer need this. 
