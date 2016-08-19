@@ -53,6 +53,8 @@ For each of these options, specify `1` if you want the plot, `0` if you don't. T
 * `final_CMD`: Shows the final best fit red sequence, as well as the red sequences corresponding to the upper and lower error. The red galaxies here are ones identified as red sequence members. If there is one plot to output, it's this one. 
 * `location`: plots the ra and dec of each source. This plot shows the cut used to select galaxies near the center. It also highlights galaxies selected as red sequence members. 
 
+Note that creating and saving the plots can take a while, especially if there are a lot of clusters involved, so if you want the code to run fast don't include many plots (and definitely don't include `fitting_procedure`, since it creates multiple plots).
+
 ### Interactive Mode
 
 Interactive mode provides a way for the user to look at the clusters as the code finds their redshift. If you select interactive mode, the code will show a couple of plots after each cluster is fitted. It will display the final CMD and location plots described above. You then are able to flag the cluster as interesting or bad. If you flag it as interesting, that columns will be marked in the output file. You can also flag the redshift fit as bad. This will be reflected in the output file, too. 
@@ -78,3 +80,5 @@ You can call the code from wherever you want. Remember that any relative paths i
 I prefer to keep my catalogs in whatever directory I had them originally, create a subdirectory in there for the rsz output, and call rsz from this location. It is often useful to set up an alias to the executable, so that you can easily call if from wherever you are in your file system.
 
 Once you properly call the executable, the code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
+
+Note that the first time you run the code with a new filter combination, EzGal will have to recalculate model evolution, which can take a while. This only has to be done once for each band combination, though, so it won't affect future runs.
