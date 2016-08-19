@@ -81,4 +81,4 @@ I prefer to keep my catalogs in whatever directory I had them originally, create
 
 Once you properly call the executable, the code will then find your catalogs (as specified in the parameter file), and then give you a running update of its progress, including a counter of how many clusters it has finished. 
 
-Note that the first time you run the code with a new filter combination, EzGal will have to recalculate model evolution, which can take a while. This only has to be done once for each band combination, though, so it won't affect future runs.
+Note that the first time you run the code with a new filter combination, EzGal will have to recalculate model evolution, which can take a while. This only has to be done once for each band combination, though, so it won't affect future runs. There is a model distributed in this repository that has the model evolution already done for r, z, ch1, and ch2. 
