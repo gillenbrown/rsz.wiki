@@ -13,7 +13,6 @@ Note: Red sequence is technically the wrong term to use for the IRAC fitting, si
 ##Understanding the code:
 * [[Outputs]]
 * [[Adding New Bands]]
-* [[How it Works]] (under construction)
 
 ## People
 This code was written by Gillen Brown, with advice and ideas from Dr. Mark Brodwin, both of the University of Missouri - Kansas City. 
