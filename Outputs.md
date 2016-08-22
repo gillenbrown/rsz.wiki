@@ -34,9 +34,9 @@ These are catalogs that show which objects were selected as red sequence galaxie
 
 # Plots
 
-There are 4 possible plots types to produce. They will all be saved to the same pdf file, though, so you don't end up with too many plots clogging up your directories. They will be saved in a file called `clustername.pdf`, where clustername is the name of the catalog file with the extension stripped. Specify which plots you want in the plots section of the parameter file. Note: The rest of this shows plots from `rsz_irac`, but plots from `rsz_rz` will be nearly identical.
+There are 4 possible plots types to produce. Each plot you select will be done for each color combination used to fit the RS. They will all be saved to the same pdf file, though, so you don't end up with too many plots clogging up your directories. They will be saved in a file called `clustername.pdf`, where clustername is the name of the catalog file with the extension stripped. Specify which plots you want in the plots section of the parameter file.
 
-* `CMD`: This plots ch1-ch2 color against ch2 magnitude (with labels in both Vega and AB mags) for the galaxies near the center of the cluster that will be used in the fitting procedure. The models for the red sequences at the full range of redshifts are overplotted, and color coded by redshift. This is the prettiest plot to produce, and can be useful to estimate the redshift of the cluster by eye if you don't believe the results the code produces. 
+* `CMD`: This plots color against magnitude in the redder band (with labels in both Vega and AB mags) for the galaxies near the center of the cluster that will be used in the fitting procedure. The models for the red sequences at the full range of redshifts are overplotted, and color coded by redshift. This is the prettiest plot to produce, and can be useful to estimate the redshift of the cluster by eye if you don't believe the results the code produces. 
 
     For the red sequence lines on this and other plots, the point shows the characteristic magnitude and color, and the line shows where the rest of the red sequence would lie around. 
 
@@ -54,7 +54,7 @@ There are 4 possible plots types to produce. They will all be saved to the same 
     
     [[images/fitting3.png]]
 
-* `final_CMD`: This is the most useful of the plots. If you only want one plot, this is the one to choose. This shows the best fit red sequence for the cluster. It also shows the red sequences that correspond to the error on the redshift. The redshift is shown in the top right corner with the redshift and its error. The galaxies in red are the ones selected as red sequence galaxies. A wider color cut is used that should select roughly the whole red sequence. These red galaxies are the ones with `RS` = `1` in the red sequence catalogs (in addition to galaxies that meet the cuts outside of the center. Remember the fitting only uses galaxies near the cluster center). 
+* `final_CMD`: This is the most useful of the plots. If you only want one plot, this is the one to choose. This shows the best fit red sequence for the cluster. It also shows the red sequences that correspond to the error on the redshift. The redshift is shown in the top right corner with the redshift and its error. The galaxies in red are the ones selected as red sequence galaxies. A wider color cut is used that should select roughly the whole red sequence. These red galaxies are the ones with `RS` = `1` in the red sequence catalogs (in addition to galaxies that meet the cuts outside of the center. Remember the fitting only uses galaxies near the cluster center, and these galaxies are the only ones shown in the plots). 
 
     [[images/final_cmd.png]]
 
