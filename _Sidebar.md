@@ -9,4 +9,3 @@ Getting started:
 Understanding the code:
 * [[Outputs]]
 * [[Adding New Bands]]
-* [[How it Works]] (under construction)
