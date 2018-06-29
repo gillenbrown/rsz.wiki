@@ -1,4 +1,4 @@
-###Welcome to the rsz wiki!
+### Welcome to the rsz wiki!
 
 [[Home]]
 
